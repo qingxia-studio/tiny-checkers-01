@@ -12,7 +12,7 @@ for i in range(32):
    if 0<=r2<8 and 0<=c2<8:l=r2*4+(c2-r2%2)//2
   A.append(a);L.append(l)
 ADV=(0,2,4,6,9,13,18,0)
-TT={};ND=[0];LIM=25000;MAXD=7;CD=[0]
+TT={};ND=[0];LM=[25000];MAXD=7;CD=[0];MC=[0]
 DR=((),(2,3),(0,1,2,3),(0,1),(0,1,2,3));OW=((1,2),(3,4));EN=((3,4),(1,2))
 def _cap(b,i,p,s,pa,tk,out):
  hit=False
@@ -71,7 +71,7 @@ def key(m,b):
  return (len(tk),sum(1 for j in tk if b[j] in (2,4)),cr)
 def srch(b,s,d,al,be,pl):
  ND[0]+=1
- if ND[0]>LIM:raise StopIteration
+ if ND[0]>LM[0]:raise StopIteration
  k=(tuple(b),s,d)
  if k in TT:
   sc,fl,bm=TT[k]
@@ -94,6 +94,7 @@ def srch(b,s,d,al,be,pl):
  if len(TT)<300000:TT[k]=(bs,fl,bm)
  return bs
 def best(b,s):
+ MC[0]+=1;LM[0]=25000 if MC[0]<100 else 8000
  ms=gen(b,s)
  if len(ms)==1:return ms[0]
  ms.sort(key=lambda m:key(m,b),reverse=True)
@@ -118,7 +119,7 @@ def post(p,bo):
   with u.urlopen(r) as x:return json.load(x)
  except e.HTTPError as ex:sys.exit(f"{p}: HTTP {ex.code}")
 while True:
- g=post("/game",{})
+ g=post("/game",{});MC[0]=0
  if g["status"]=="done":break
  while g["status"]=="your_move":
   b=parse(g["position"]);s=0 if g["position"].split()[1]=="b" else 1

@@ -59,7 +59,7 @@ def ev(b,s):
     if s==1:bo+=1
     else:be+=1
   else:
-   v=175+(6 if 2<=R[i]<=5 and 2<=C[i]<=5 else -4)
+   v=175+(12 if 2<=R[i]<=5 and 2<=C[i]<=5 else -4)
    if own:ko+=1
    else:ke+=1
   t+=v if own else -v

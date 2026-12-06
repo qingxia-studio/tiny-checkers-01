@@ -94,7 +94,7 @@ def srch(b,s,d,al,be,pl):
  if len(TT)<300000:TT[k]=(bs,fl,bm)
  return bs
 def best(b,s):
- MC[0]+=1;LM[0]=25000 if MC[0]<60 else 8000
+ MC[0]+=1;LM[0]=25000 if MC[0]<80 else 8000
  ms=gen(b,s)
  if len(ms)==1:return ms[0]
  ms.sort(key=lambda m:key(m,b),reverse=True)
